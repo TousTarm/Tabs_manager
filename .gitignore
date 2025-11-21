@@ -1,0 +1,14 @@
+# ZIP soubory
+*.zip
+
+# OS soubory
+.DS_Store
+Thumbs.db
+
+# Editor soubory
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+

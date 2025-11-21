@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Nastavení Automatických Tabů</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            padding: 0;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0;
+        }
+
+        h1 {
+            display: none;
+        }
+
+        .subtitle {
+            display: none;
+        }
+
+        .tabs-table {
+            background: #242424;
+            border-radius: 0;
+            overflow: hidden;
+            margin: 0;
+            border: none;
+        }
+
+        .table-header {
+            display: grid;
+            grid-template-columns: 40px 1fr 120px 150px 80px 80px;
+            gap: 10px;
+            padding: 15px;
+            background: #2a2a2a;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #999;
+            border-bottom: 1px solid #333;
+        }
+
+        .tab-row {
+            display: grid;
+            grid-template-columns: 40px 1fr 120px 150px 80px 80px;
+            gap: 10px;
+            padding: 15px;
+            border-bottom: 1px solid #333;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .tab-row:hover {
+            background: #2a2a2a;
+        }
+
+        .tab-row:last-child {
+            border-bottom: none;
+        }
+
+        .drag-handle {
+            cursor: grab;
+            color: #666;
+            font-size: 20px;
+            text-align: center;
+            user-select: none;
+        }
+
+        .drag-handle:active {
+            cursor: grabbing;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px 12px;
+            background: #1a1a1a;
+            border: 1px solid #444;
+            border-radius: 2px;
+            color: #e0e0e0;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #4a9eff;
+        }
+
+        input[type="text"]::placeholder {
+            color: #666;
+        }
+
+        select {
+            width: 100%;
+            padding: 8px 12px;
+            background: #1a1a1a;
+            border: 1px solid #444;
+            border-radius: 2px;
+            color: #e0e0e0;
+            font-size: 14px;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #4a9eff;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #4a9eff;
+        }
+
+        .btn-delete {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 2px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .btn-delete:hover {
+            background: #b71c1c;
+        }
+
+        .actions {
+            display: flex;
+            gap: 0;
+            margin: 0;
+            border-top: 1px solid #333;
+        }
+
+        .btn-primary {
+            background: #4a9eff;
+            color: white;
+            border: none;
+            border-left: 1px solid #333;
+            padding: 12px 20px;
+            border-radius: 0;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.2s;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            background: #3a8eef;
+        }
+
+        .btn-secondary {
+            background: #2a2a2a;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 0;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            flex: 1;
+        }
+
+        .btn-secondary:hover {
+            background: #333;
+        }
+
+        .status {
+            margin: 0;
+            padding: 10px;
+            border-radius: 0;
+            font-size: 13px;
+            text-align: center;
+            display: none;
+            border-top: 1px solid #333;
+        }
+
+        .status.success {
+            background: #1b5e20;
+            color: #a5d6a7;
+            display: block;
+        }
+
+        .status.error {
+            background: #b71c1c;
+            color: #ef9a9a;
+            display: block;
+        }
+
+        .info-box {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚙️ Nastavení Automatických Tabů</h1>
+        <p class="subtitle">Upravte taby, které se automaticky otevřou při spuštění Firefoxu</p>
+
+        <div class="info-box">
+            <strong>💡 Tip:</strong> Přetáhněte řádky pomocí ⋮⋮ pro změnu pořadí. 
+            Special rules slouží pro vlastní skripty (např. <code>clockify_login.js</code>).
+        </div>
+
+        <div class="tabs-table">
+            <div class="table-header">
+                <div></div>
+                <div>URL</div>
+                <div>Pinned</div>
+                <div>Special Rule</div>
+                <div>Final Tab</div>
+                <div></div>
+            </div>
+            <div id="tabList">
+                <!-- Zde se vygenerují řádky -->
+            </div>
+        </div>
+
+        <div class="actions">
+            <button id="addRow" class="btn-secondary">Add Tab</button>
+            <button id="saveButton" class="btn-primary">Save</button>
+        </div>
+
+        <div id="status" class="status"></div>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>

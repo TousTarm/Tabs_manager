@@ -1,0 +1,43 @@
+{
+  "manifest_version": 2,
+  "name": "Automatické Připnuté Taby",
+  "version": "1.0",
+  "description": "Automaticky otevírá, připíná a spravuje taby při spuštění a v novém okně, včetně přihlášení Clockify.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "webNavigation"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": false
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://clockify.me/*"],
+      "js": ["clockify_login.js"]
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "48": "icon.png",
+    "96": "icon.png"
+  },
+  "browser_action": {
+    "default_icon": {
+      "48": "icon.png"
+    },
+    "default_title": "Nastavení automatických tabů"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tomas.rindt@gmail.com",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}
