@@ -1,2 +1,2 @@
-# Tabs_manager
+# Tabs-manager
 Firefox addon for managing tabs
